@@ -5,8 +5,8 @@
 <key>CFBundleExecutable</key><string>ClipFold</string>
 <key>CFBundleIdentifier</key><string>com.farcrewrazi.ClipFold</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>2</string>
-<key>CFBundleShortVersionString</key><string>1.0.1</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.0.2</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>CFBundleDocumentTypes</key><array><dict>
 <key>CFBundleTypeRole</key><string>Viewer</string>
@@ -17,6 +17,8 @@
 <key>NSMenuItem</key><dict><key>default</key><string>Compress with ClipFold</string></dict>
 <key>NSMessage</key><string>compress</string>
 <key>NSPortName</key><string>ClipFold</string>
-<key>NSSendTypes</key><array><string>public.file-url</string></array>
+<key>NSRequiredContext</key><dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+<key>NSSendFileTypes</key><array><string>public.movie</string></array>
+<key>NSServiceDescription</key><string>Open a selected movie in ClipFold for compression.</string>
 </dict></array>
 </dict></plist>

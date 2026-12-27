@@ -4,11 +4,11 @@ Compress a screen recording from Finder. ClipFold runs locally on Apple silicon 
 
 ## Install
 
-Unzip ClipFold-1.0.1.zip, move ClipFold.app to Applications and open it once. The build is ad-hoc signed and has no Apple notarization. If macOS blocks a downloaded build, only proceed if you trust the source. You can also build locally.
+Unzip ClipFold-1.0.2.zip, move ClipFold.app to Applications and open it once. The build is ad-hoc signed and has no Apple notarization. If macOS blocks a downloaded build, only proceed if you trust the source. You can also build locally.
 
 ## Compress a video
 
-1. Right-click one MOV, MP4 or M4V in Finder and choose **Services → Compress with ClipFold**. If missing, check **System Settings → Keyboard → Keyboard Shortcuts → Services**, use **Open With → ClipFold**, or drag the file onto the dotted area in ClipFold.
+1. Right-click one MOV, MP4 or M4V in Finder and choose **Compress with ClipFold** near the bottom or inside **Services**. If missing, check **System Settings → Keyboard → Keyboard Shortcuts → Services**, use **Open With → ClipFold**, or drag the file onto the dotted area in ClipFold.
 2. Choose a preset and click **Compress**.
 3. Click **Show in Finder** to select the new MOV beside the original. Repeated exports get numbered names.
 
