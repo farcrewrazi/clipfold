@@ -1,37 +1,63 @@
 # ClipFold
 
-Compress a screen recording from Finder. ClipFold runs locally on Apple silicon Macs with macOS 13 or later. No upload, account or background helper.
+Right-click a screen recording in Finder, choose a size, and save a smaller MOV beside the original. ClipFold uses Apple’s HEVC encoder and keeps the original pixel dimensions. Your videos stay on your Mac.
 
-## Install
+**[Download ClipFold 1.0.3 for Mac](https://github.com/farcrewrazi/clipfold/raw/refs/heads/main/downloads/ClipFold-1.0.3.zip)** · Apple silicon (M1 or newer) · macOS 13 Ventura or later
 
-Unzip ClipFold-1.0.2.zip, move ClipFold.app to Applications and open it once. The build is ad-hoc signed and has no Apple notarization. If macOS blocks a downloaded build, only proceed if you trust the source. You can also build locally.
+<p>
+  <img src="docs/images/drop.png" width="48%" alt="ClipFold’s dotted drop area and Choose Video button">
+  <img src="docs/images/presets.png" width="48%" alt="Light, Medium and Strong estimates for a sample 300 MB recording">
+</p>
 
-## Compress a video
+## Install on a Mac
 
-1. Right-click one MOV, MP4 or M4V in Finder and choose **Compress with ClipFold** near the bottom or inside **Services**. If missing, check **System Settings → Keyboard → Keyboard Shortcuts → Services**, use **Open With → ClipFold**, or drag the file onto the dotted area in ClipFold.
-2. Choose a preset and click **Compress**.
-3. Click **Show in Finder** to select the new MOV beside the original. Repeated exports get numbered names.
+1. Download the ZIP above and double-click it to unpack **ClipFold.app**.
+2. Drag the app into **Applications** and open it once. ClipFold refreshes the Finder service when it starts. You can then quit the app.
+3. Right-click a single **MOV, MP4 or M4V** in Finder. Choose **Compress with ClipFold** near the bottom of the menu or under **Services**.
 
-| Preset | Target for 300 MB | Suggested use |
-| --- | ---: | --- |
-| Light | 90 MB | Small text and fine details |
-| Medium | 60 MB | Everyday screen recordings |
-| Strong | 30 MB | Smallest target for sharing |
+The download is ad-hoc signed and hasn’t been notarized by Apple. If macOS blocks it, review [Apple’s guidance for opening downloaded apps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). Only open software you trust. You can also [build from source](#install-from-source).
 
-The encoder budgets the video bitrate from file size and duration, reserving room for audio and container overhead. HEVC is lossy. Dimensions and orientation are preserved, but fine text and motion can soften. Actual size depends on the content, the encoder and a minimum video bitrate of 120 kbps. Check the result before sharing. The recipient needs HEVC playback support.
+## Choose a size
 
-Use single-video SDR files with zero or one audio track. Sound is encoded as stereo AAC. Extra tracks such as captions, transparency and metadata are not preserved. Audio-only MP3 files are unsupported. Keep the original. ClipFold discards exports that fail its dimension, duration or audio track count checks or are no smaller than the source.
+Start with **Medium** for everyday recordings. For a coding demo with small text, try **Light** first.
 
-## Build and test
+| Preset | Target reduction | Estimate for 300 MB | Best for |
+| --- | ---: | ---: | --- |
+| Light | 70% | 90 MB | Fine text and detailed interfaces |
+| Medium | 80% | 60 MB | Walkthroughs and demos |
+| Strong | 90% | 30 MB | Sharing when size matters most |
 
-Install Xcode Command Line Tools and Python 3. Run these commands from the repository on an Apple silicon Mac.
+Click **Compress**, then **Show in Finder**. For example, `Demo.mov` produces `Demo - Compressed.mov`. Further copies are numbered. ClipFold keeps your original and discards exports that aren’t smaller.
+
+These sizes are estimates. HEVC is lossy, so motion and text may soften even at the same resolution. Check playback before sharing. The recipient needs an HEVC-compatible player.
+
+## Can’t find the Finder command?
+
+- Open ClipFold from Applications once, then close and reopen the right-click menu. Finder’s built-in **Compress “filename”** creates a ZIP.
+- In **System Settings → Keyboard → Keyboard Shortcuts → Services**, look under **Files and Folders** and enable **Compress with ClipFold** if it’s unchecked.
+- You can always use **Open With → ClipFold**, drag a video into the dotted area, or click **Choose Video**.
+
+## Install from source
+
+On an Apple silicon Mac, install Apple’s Command Line Tools with `xcode-select --install` if needed. Wait for installation to finish. The build uses Swift, Python 3 and macOS utilities.
 
 ```sh
-./test.sh
-./build.sh
-open dist/ClipFold.app
+git clone https://github.com/farcrewrazi/clipfold.git
+cd clipfold
+./install.sh
 ```
 
-The test generates a 1280 × 720 moving pattern with a synthetic audio track in a temporary directory and exports all three presets. The build creates the signed app and a portable ZIP in dist. SwiftUI and AppKit handle the window and Finder service in Sources/main.swift. AVFoundation handles encoding in Sources/Encoder.swift.
+The installer builds and verifies the app, copies it to `~/Applications`, registers it with macOS and opens it. No administrator password is needed. Keep one installed copy. To update a clone, quit ClipFold, run `git pull --ff-only`, then run `./install.sh` again.
 
-To uninstall, quit ClipFold and move the app to Trash. Compressed videos remain in their folders.
+## Supported recordings
+
+Use SDR movies with one video track and up to one audio track. Sound is encoded as stereo AAC. Captions, transparency and metadata aren’t preserved. Audio-only files such as MP3 aren’t supported.
+
+## Development
+
+- `./test.sh` generates a 1280 × 720 animation with audio and checks all three presets in a temporary folder.
+- `./build.sh` creates the app and ZIP in `dist/` without installing them.
+- [Sources/main.swift](Sources/main.swift) handles SwiftUI, drag and drop, and Finder Services. [Sources/Encoder.swift](Sources/Encoder.swift) handles AVFoundation export and verification.
+- Before distributing an update, quit the app and right-click a MOV in Finder. Confirm the command opens the selected file, then test an export. Copy the verified ZIP into `downloads/` and update the download link.
+
+To uninstall, quit ClipFold and move the installed app to Trash. Your movies stay where you saved them.
