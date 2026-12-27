@@ -1,6 +1,8 @@
 name: Publish ClipFold
 on:
   push:
+    branches: [main]
+    paths: ['.github/publish-version']
     tags: ['v*.*.*']
 permissions:
   contents: write
@@ -16,12 +18,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version=${GITHUB_REF_NAME#v}
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            tag=$(cat .github/publish-version)
+          fi
+          version=${tag#v}
+          [[ "$tag" == "v$version" ]]
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch origin "refs/tags/$tag:refs/tags/$tag"
+          git checkout --detach "refs/tags/$tag"
           cd downloads
           zip="ClipFold-$version.zip"
           unzip -tq "$zip"
           sha256sum -c "$zip.sha256"
-          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" \
+          gh release create "$tag" "$zip" "$zip.sha256" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --title "ClipFold $version" \
             --notes-file "../docs/releases/$version.md"
