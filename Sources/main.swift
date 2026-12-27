@@ -40,8 +40,13 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject, NSWin
         NSApp.activate(ignoringOtherApps: true)
     }
     func application(_ sender: NSApplication, open urls: [URL]) { select(urls) }
-    @objc func compress(_ pasteboard: NSPasteboard, userData: String?, error: AutoreleasingUnsafeMutablePointer<NSString?>) {
-        select(pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? [])
+    @objc(compress:userData:error:) func compress(_ pasteboard: NSPasteboard, userData: String?, error: AutoreleasingUnsafeMutablePointer<NSString?>) {
+        let files = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+        if files.isEmpty, let paths = pasteboard.propertyList(forType: .init("NSFilenamesPboardType")) as? [String] {
+            select(paths.map { URL(fileURLWithPath: $0) })
+        } else {
+            select(files)
+        }
     }
     func select(_ urls: [URL]) {
         show()
