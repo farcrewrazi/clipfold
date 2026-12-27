@@ -27,4 +27,5 @@ Path(sys.argv[2]).write_bytes(chunk("icns",b"".join(parts)))
 PYICON
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
-ditto -ck --keepParent "$app" dist/ClipFold-1.0.2.zip
+version=$(plutil -extract CFBundleShortVersionString raw Info.plist)
+ditto -ck --keepParent "$app" "dist/ClipFold-$version.zip"

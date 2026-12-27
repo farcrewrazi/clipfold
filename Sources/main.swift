@@ -16,6 +16,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject, NSWin
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = self
+        NSUpdateDynamicServices()
         let menu = NSMenu()
         let app = NSMenu()
         let root = NSMenuItem()
