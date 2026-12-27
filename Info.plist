@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIconFile</key><string>ClipFold.icns</string>
+<key>CFBundleName</key><string>ClipFold</string>
+<key>CFBundleExecutable</key><string>ClipFold</string>
+<key>CFBundleIdentifier</key><string>com.farcrewrazi.ClipFold</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>Alternate</string>
+<key>LSItemContentTypes</key><array><string>com.apple.quicktime-movie</string><string>public.mpeg-4</string><string>com.apple.m4v-video</string></array>
+</dict></array>
+<key>NSServices</key><array><dict>
+<key>NSMenuItem</key><dict><key>default</key><string>Compress with ClipFold</string></dict>
+<key>NSMessage</key><string>compress</string>
+<key>NSPortName</key><string>ClipFold</string>
+<key>NSSendTypes</key><array><string>public.file-url</string></array>
+</dict></array>
+</dict></plist>
