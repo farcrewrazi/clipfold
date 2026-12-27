@@ -84,20 +84,72 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject, NSWin
     }
 }
 
+struct VideoDropZone: View {
+    @ObservedObject var model: Controller
+    @State private var targeted = false
+
+    var body: some View {
+        let outline = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        VStack(spacing: 0) {
+            Image(systemName: targeted ? "arrow.down" : "rectangle.compress.vertical")
+                .font(.system(size: 29, weight: .medium))
+                .foregroundStyle(.white)
+                .frame(width: 60, height: 60)
+                .background(LinearGradient(colors: [.init(red: 0.54, green: 0.56, blue: 1), .indigo],
+                                           startPoint: .topLeading, endPoint: .bottomTrailing),
+                            in: RoundedRectangle(cornerRadius: 17))
+                .shadow(color: .indigo.opacity(0.24), radius: 8, y: 4)
+            Text(targeted ? "Drop to open" : "Drop a video here")
+                .font(.system(size: 21, weight: .semibold)).padding(.top, 16)
+            Text("MOV, MP4 or M4V").foregroundStyle(.secondary).padding(.top, 5)
+            Button("Choose Video…", action: model.choose)
+                .buttonStyle(.borderedProminent).tint(.indigo)
+                .controlSize(.large).keyboardShortcut(.defaultAction).padding(.top, 20)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.indigo.opacity(targeted ? 0.15 : 0.045), in: outline)
+        .overlay(outline.strokeBorder(Color.indigo.opacity(targeted ? 1 : 0.65),
+                                      style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [0.1, 6])))
+        .contentShape(Rectangle())
+        .dropDestination(for: URL.self) { urls, _ in
+            model.select(urls)
+            return model.file != nil
+        } isTargeted: { targeted = $0 }
+    }
+}
+
 struct Panel: View {
     @ObservedObject var model: Controller
     var body: some View {
+        Group {
+            if model.file == nil {
+                VStack(spacing: 12) {
+                    VideoDropZone(model: model)
+                    if model.message.isEmpty {
+                        Label("Processed on this Mac", systemImage: "lock.fill")
+                            .font(.callout).foregroundStyle(.secondary)
+                    } else {
+                        Text(model.message).foregroundStyle(.red)
+                    }
+                }.padding(18)
+            } else {
+                details.padding(24)
+            }
+        }.frame(width: 460, height: 330)
+    }
+
+    private var details: some View {
         VStack(spacing: 18) {
             HStack(spacing: 14) {
                 Image(systemName: model.output == nil ? "rectangle.compress.vertical" : "checkmark.circle.fill")
                     .font(.system(size: 25, weight: .medium)).foregroundStyle(.white)
                     .frame(width: 52,height: 52).background(Color.indigo.gradient, in: RoundedRectangle(cornerRadius: 14))
                 VStack(alignment: .leading,spacing: 5) {
-                    Text(model.output?.lastPathComponent ?? model.file?.lastPathComponent ?? "Compress a video")
+                    Text(model.output?.lastPathComponent ?? model.file?.lastPathComponent ?? "")
                         .font(.title3.bold()).lineLimit(1).truncationMode(.middle)
                     if let file = model.file {
                         Text(formatted(file.bytes) + "  →  " + (model.output.map { formatted($0.bytes) } ?? "MOV · HEVC"))
-                    } else { Text("MOV, MP4 or M4V  ·  Processed on this Mac") }
+                    }
                 }
                 Spacer()
             }
@@ -137,11 +189,9 @@ struct Panel: View {
                     Spacer()
                     Button("Compress", action: model.start).keyboardShortcut(.defaultAction)
                 }
-            } else {
-                Button("Choose Video…", action: model.choose).keyboardShortcut(.defaultAction).controlSize(.large)
             }
             if !model.message.isEmpty { Text(model.message).foregroundStyle(.red).fixedSize(horizontal: false,vertical: true) }
-        }.padding(24).frame(width: 460, height: 330).fixedSize()
+        }
     }
 }
 
