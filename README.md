@@ -2,7 +2,7 @@
 
 Right-click a screen recording in Finder, choose a size, and save a smaller MOV beside the original. ClipFold uses Apple’s HEVC encoder and keeps the original pixel dimensions. Your videos stay on your Mac.
 
-**[Download ClipFold 1.0.3 for Mac](https://github.com/farcrewrazi/clipfold/raw/refs/heads/main/downloads/ClipFold-1.0.3.zip)** · Apple silicon (M1 or newer) · macOS 13 Ventura or later
+**[Download ClipFold 1.0.3 for Mac](https://github.com/farcrewrazi/clipfold/releases/download/v1.0.3/ClipFold-1.0.3.zip)** · Apple silicon (M1 or newer) · macOS 13 Ventura or later
 
 <p>
   <img src="docs/images/drop.png" width="48%" alt="ClipFold’s dotted drop area and Choose Video button">
@@ -58,6 +58,6 @@ Use SDR movies with one video track and up to one audio track. Sound is encoded 
 - `./test.sh` generates a 1280 × 720 animation with audio and checks all three presets in a temporary folder.
 - `./build.sh` creates the app and ZIP in `dist/` without installing them.
 - [Sources/main.swift](Sources/main.swift) handles SwiftUI, drag and drop, and Finder Services. [Sources/Encoder.swift](Sources/Encoder.swift) handles AVFoundation export and verification.
-- Before distributing an update, quit the app and right-click a MOV in Finder. Confirm the command opens the selected file, then test an export. Copy the verified ZIP into `downloads/` and update the download link.
+- Before distributing an update, quit the app and right-click a MOV in Finder. Confirm the command opens the selected file, then test an export. Copy the verified ZIP into `downloads/` and update the download link. Add a matching SHA-256 file from within that folder and release notes in `docs/releases`. Push a matching version tag such as `v1.0.3` to publish the ZIP and checksum.
 
 To uninstall, quit ClipFold and move the installed app to Trash. Your movies stay where you saved them.
