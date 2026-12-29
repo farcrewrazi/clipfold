@@ -1,7 +1,7 @@
 import AVFoundation
 
 enum Level: Int, CaseIterable {
-    case light = 70, medium = 80, strong = 90
+    case light = 55, medium = 75, strong = 88
     var title: String { self == .light ? "Light" : self == .medium ? "Medium" : "Strong" }
     var fraction: Double { Double(100 - rawValue) / 100 }
 }
@@ -55,7 +55,9 @@ final class Encoder {
                 try connect(video, [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange],
                             [AVVideoCodecKey: AVVideoCodecType.hevc, AVVideoWidthKey: size.width,
                              AVVideoHeightKey: size.height, AVVideoCompressionPropertiesKey: [
-                                AVVideoAverageBitRateKey: Int(rate), AVVideoMaxKeyFrameIntervalDurationKey: 3]])
+                                AVVideoAverageBitRateKey: Int(rate),
+                                AVVideoAllowFrameReorderingKey: true,
+                                AVVideoMaxKeyFrameIntervalDurationKey: 5]])
                 if let sound = audio.first {
                     try connect(sound, [AVFormatIDKey: kAudioFormatLinearPCM],
                                 [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48000,

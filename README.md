@@ -23,9 +23,9 @@ Start with **Medium** for everyday recordings. For a coding demo with small text
 
 | Preset | Target reduction | Estimate for 300 MB | Best for |
 | --- | ---: | ---: | --- |
-| Light | 70% | 90 MB | Fine text and detailed interfaces |
-| Medium | 80% | 60 MB | Walkthroughs and demos |
-| Strong | 90% | 30 MB | Sharing when size matters most |
+| Light | 55% | 135 MB | Fine text and detailed interfaces |
+| Medium | 75% | 75 MB | Walkthroughs and demos |
+| Strong | 88% | 36 MB | Sharing when size matters most |
 
 Click **Compress**, then **Show in Finder**. For example, `Demo.mov` produces `Demo - Compressed.mov`. Further copies are numbered. ClipFold keeps your original and discards exports that aren’t smaller.
 
@@ -55,7 +55,7 @@ Use SDR movies with one video track and up to one audio track. Sound is encoded 
 
 ## Development
 
-- `./test.sh` generates a 1280 × 720 animation with audio and checks all three presets in a temporary folder.
+- `./test.sh` generates a 2560 × 1440 animation with audio and checks all three presets in a temporary folder.
 - `./build.sh` creates the app and ZIP in `dist/` without installing them.
 - [Sources/main.swift](Sources/main.swift) handles SwiftUI, drag and drop, and Finder Services. [Sources/Encoder.swift](Sources/Encoder.swift) handles AVFoundation export and verification.
 - Before distributing an update, quit the app and right-click a MOV in Finder. Confirm the command opens the selected file, then test an export. Copy the verified ZIP into `downloads/` and update the download link. Add a matching SHA-256 file from within that folder and release notes in `docs/releases`. Push a matching version tag such as `v1.0.3` to publish the ZIP and checksum.
